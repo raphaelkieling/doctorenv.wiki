@@ -3,9 +3,9 @@
 In the end the goal is `Save time`, nothing more! 🚀
 
 
-## Configuration:
+## Configuration File:
 
-There are 2 ways to create your config:
+There are 2 ways to create your config that should be called `doctorenv.config.js`:
 - Returning an array
 - Returning a function
 
