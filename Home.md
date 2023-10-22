@@ -73,7 +73,6 @@ module.exports = ({ builder }) => {
 
 The advantage of being a function is that we can inject some context properties to make your life a little bit easier during the creation of the tasks.
 
-
 ```js
 // doctorenv.config.js
 module.exports = ({ builder }) => {
@@ -85,4 +84,17 @@ module.exports = ({ builder }) => {
     })
     .build()
 }
+```
+
+## Suggestion and Fixable Suggestion
+
+```js
+ builder
+    .task('npm', (context) => ...)
+    // It will show a suggestion message but will not fix for him
+    .setSuggestion('fix it installing the npm')
+    .task('check env', (context) => ...)
+    // It will show a suggestion for the user with a yes/no prompt to fix it for him
+    .setFixableSuggestion('fix it running the file bin', ({ bash }) => bash`source ./bin`)
+    .build()
 ```
